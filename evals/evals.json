@@ -1,0 +1,43 @@
+{
+  "skill_name": "first-step",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "这个项目之前没用过 Claude Code，帮我设置一下，生成 CLAUDE.md 和相关配置。这是一个 Next.js 全栈项目，用了 Prisma 和 Tailwind。",
+      "expected_output": "生成包含 Next.js/Prisma/Tailwind 具体配置的 CLAUDE.md，Rules/ 下有 frontend.md 和 database.md，.claudeignore 排除 .next/ 和 node_modules/",
+      "files": [],
+      "assertions": [
+        {"text": "CLAUDE.md 文件存在"},
+        {"text": "CLAUDE.md 至少 20 行"},
+        {"text": "CLAUDE.md 包含技术栈描述"},
+        {"text": "CLAUDE.md 包含开发命令"},
+        {"text": ".claudeignore 文件存在"},
+        {"text": "Rules/ 目录存在且有文件"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "刚 clone 了一个 Rust CLI 工具项目，还没有 CLAUDE.md，first step",
+      "expected_output": "生成针对 Rust/Cargo 项目的 CLAUDE.md，包含 cargo build/test/run 命令，.claudeignore 排除 target/",
+      "files": [],
+      "assertions": [
+        {"text": "CLAUDE.md 文件存在"},
+        {"text": "CLAUDE.md 包含 Rust/Cargo 内容"},
+        {"text": ".claudeignore 排除 target/"},
+        {"text": "Rules/ 目录存在"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我是一个新加入的后端开发，这个项目没有给 Claude 的文档，帮我生成 CLAUDE.md 和 Rules 目录，让 Claude 能理解这个 Go 微服务项目",
+      "expected_output": "生成 Go 微服务项目的 CLAUDE.md，包含 go mod 命令、微服务结构说明，Rules/ 包含 backend.md",
+      "files": [],
+      "assertions": [
+        {"text": "CLAUDE.md 文件存在"},
+        {"text": "CLAUDE.md 包含 Go 相关内容"},
+        {"text": "CLAUDE.md 包含微服务说明"},
+        {"text": "Rules/ 目录存在且有后端规则"}
+      ]
+    }
+  ]
+}
